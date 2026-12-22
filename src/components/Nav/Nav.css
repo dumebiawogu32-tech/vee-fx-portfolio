@@ -1,0 +1,160 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-nav);
+  pointer-events: none;
+}
+
+.nav__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+  padding: 0 var(--gutter);
+  pointer-events: auto;
+  transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out);
+}
+
+/* reference: translateY(-60px), opacity .8 when hidden */
+.nav.is-hidden .nav__bar {
+  transform: translateY(-60px);
+  opacity: 0.8;
+}
+
+.nav__brand {
+  /* taller tap area (about 44px) without moving anything */
+  display: inline-block;
+  padding: 15px 0;
+  margin: -15px 0;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav__link {
+  position: relative;
+  padding: 7px 9px;
+  border-radius: var(--radius-btn);
+  color: var(--muted);
+  transition: color var(--dur-fast), background-color var(--dur-fast);
+}
+
+.nav__link:hover {
+  color: var(--ink);
+  background: var(--grey-bg);
+}
+
+.nav__links .btn {
+  margin-left: 14px;
+}
+
+.nav__toggle {
+  display: none;
+  color: var(--muted);
+  /* 44px tap area; the negative margin keeps the visible position */
+  padding: 15px 12px;
+  margin: -7px -12px;
+}
+
+/* ---------- mobile menu sheet ---------- */
+.menu,
+.menu__scrim {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: block;
+  }
+
+  .nav__bar {
+    height: 56px;
+  }
+
+  .menu {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 72px var(--gutter) 28px;
+    background: var(--grey-bg);
+    pointer-events: auto;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.6s var(--ease-in-out);
+  }
+
+  .nav.is-open .menu {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .menu__scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .nav.is-open .menu__scrim {
+    pointer-events: auto;
+  }
+
+  .menu__links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .menu__socials {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  /* 40px tap areas, same spacing as before */
+  .menu__socials a {
+    align-self: flex-start;
+    padding: 9px 0;
+    margin: -9px 0;
+  }
+
+  /* staggered entrance: rise + fade from muted to ink */
+  .menu li,
+  .menu__cta {
+    opacity: 0;
+    transform: translateY(14px);
+    color: var(--muted);
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.5s var(--ease-out),
+      color 0.6s var(--ease-out);
+    transition-delay: 0s;
+  }
+
+  .nav.is-open .menu li,
+  .nav.is-open .menu__cta {
+    opacity: 1;
+    transform: none;
+    color: var(--ink);
+    transition-delay: calc(0.15s + var(--i) * 0.05s);
+  }
+}

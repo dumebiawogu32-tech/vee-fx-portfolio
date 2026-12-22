@@ -1,0 +1,76 @@
+/* Full-screen cover: the first thing visitors see */
+.cover {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--page-bg); /* the cover's own paper, so it runs into the rest of the page */
+}
+
+.cover__stage {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+}
+
+/* the cover itself, always whole: as large as the screen allows, centred.
+   Its edges fade into the paper-coloured background so no seam shows. */
+.cover__img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(100%, 100vh * 0.8);
+  width: min(100%, 100svh * 0.8);
+  height: auto;
+  aspect-ratio: 4 / 5;
+  /* Safari reads the -webkit- pair; "source-in" is its name for "intersect" */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+
+.cover__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cover__hint svg {
+  animation: cover-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes cover-nudge {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover__hint svg {
+    animation: none;
+  }
+}
+
+/* the next section slides up over the cover */
+.cover + section {
+  position: relative;
+  z-index: 1;
+  background: var(--page-bg);
+}

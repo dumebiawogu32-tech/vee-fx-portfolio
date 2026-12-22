@@ -1,0 +1,208 @@
+/* Reference First Fold @1440×900: H1 top 162, intro bottom-right ending 18px above fold */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: max(100vh, 640px);
+  min-height: max(100svh, 640px);
+  padding: calc(var(--nav-h) + clamp(48px, 8.33vw, 120px)) var(--gutter) 18px;
+  overflow: hidden;
+}
+
+.hero__pixels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__px {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+}
+
+.hero__head {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+  Headline lockup (user's design): a large blue script line, then a heavy brown
+  "Portfolio" with a soft offset shadow. "Portfolio" is indented right of the
+  script's start and climbs up over the script's lower part (in front of it).
+  Sizes are fractions of the H1 size, so the lockup scales as one piece.
+*/
+.hero__title {
+  --hl-indent: calc(var(--fs-h1) * 0.66); /* Portfolio sits this far right of the script */
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  /* the lockup is about 4.8em wide: on very narrow phones (under ~370px)
+     shrink it so it never runs past the screen edge */
+  font-size: min(var(--fs-h1), calc((100vw - 2 * var(--gutter)) / 4.85));
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* flex (not block) so each line is exactly as tall as its text: no inherited
+   line-height strut, which lets the negative margins below overlap the lines */
+.hero__line {
+  display: flex;
+  white-space: nowrap;
+}
+
+/* "Portfolio" rises from behind a mask that only clips its bottom edge */
+.hero__line--bold {
+  margin-left: var(--hl-indent);
+  clip-path: inset(-50vh -50vw -0.22em -50vw);
+}
+
+.hero__line-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.hero__script {
+  font-family: var(--font-script);
+  font-size: 0.95em;
+  line-height: 1;
+  color: var(--hl-script);
+  margin-bottom: -0.3em; /* "Portfolio" climbs into the script, as in the design */
+}
+
+.hero__line--bold {
+  position: relative; /* paints in front of the script */
+}
+
+.hero__bold {
+  font-family: var(--font-headline-bold);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--hl-bold);
+  text-shadow: 0.03em 0.03em 0 var(--hl-shadow);
+}
+
+/* wide screens: the tags sit just after "Portfolio" */
+@media (min-width: 1200px) {
+  .hero__tags {
+    position: absolute;
+    left: var(--tags-x, 62.5%);
+    top: var(--tags-y, 63%);
+  }
+}
+
+.hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+  max-width: 300px;
+  margin-top: 16px;
+}
+
+@media (min-width: 1200px) {
+  .hero__tags {
+    margin-top: 0;
+  }
+}
+
+.hero__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.hero__intro {
+  max-width: 375px;
+}
+
+.hero__indent {
+  display: inline-block;
+  width: 40px;
+}
+
+.hero__cta {
+  display: none;
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.hero__scroll-line {
+  position: relative;
+  width: 1px;
+  height: 36px;
+  background: var(--grey-bg);
+  overflow: hidden;
+}
+
+.hero__scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  animation: scroll-hint 1.8s var(--ease-in-out) infinite;
+}
+
+@keyframes scroll-hint {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+/* ---------- mobile (reference @375: H1 64/0.95 at y 68, tags under, intro 20px + CTA) ---------- */
+@media (max-width: 899px) {
+  /* phones and tablets: the hero is as tall as its content instead of a full
+     screen, so there's no big empty band between the tags and the intro */
+  .hero {
+    min-height: 0;
+    justify-content: flex-start;
+    gap: clamp(72px, 16vw, 128px);
+    padding-top: calc(var(--nav-h) + 32px);
+    padding-bottom: 40px;
+  }
+
+  .hero__px {
+    left: var(--mx);
+    top: var(--my);
+    transform: none;
+  }
+
+  /* tablets: let the headline grow with the screen (about 100px at 768) */
+  .hero__title {
+    font-size: min(max(var(--fs-h1), 13vw), calc((100vw - 2 * var(--gutter)) / 4.85));
+  }
+
+  .hero__tags {
+    max-width: 320px;
+  }
+
+  .hero__foot {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .hero__intro {
+    max-width: 320px;
+  }
+
+  .hero__indent {
+    display: none;
+  }
+
+  .hero__cta {
+    display: inline-flex;
+    margin-top: 20px;
+  }
+}

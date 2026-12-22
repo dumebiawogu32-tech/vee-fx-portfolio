@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+*.log
+.vercel
+.env*
+.claude/settings.local.json
+
+# your original uploads stay on this computer only
+# (the site uses the identical copies in public/konga)
+UPLOADS/
+# local tools and the old prototype, not needed online
+.claude/
+legacy/

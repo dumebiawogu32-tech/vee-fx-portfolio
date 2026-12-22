@@ -1,0 +1,242 @@
+/* reference @1440: H2 84px into section, gallery 80px below H2, 120px bottom */
+/* clips the cards while they wait 200px outside the grid for their entrance */
+.works {
+  overflow-x: clip;
+  padding-top: clamp(56px, 5.83vw, 100px);
+  padding-bottom: clamp(80px, 8.33vw, 140px);
+}
+
+.works__title {
+  margin-bottom: clamp(32px, 5.56vw, 100px);
+}
+
+/* the tools line sits close under the heading; the gap to the work moves below it */
+.works__title:has(+ .works__intro) {
+  margin-bottom: clamp(10px, 1.1vw, 18px);
+}
+
+.works__intro {
+  max-width: 640px;
+  margin-bottom: clamp(32px, 4.5vw, 80px);
+  color: var(--muted);
+}
+
+/* showreel: full width, 16:9, above the project grid */
+.works__reel {
+  margin-bottom: clamp(40px, 4.17vw, 64px);
+}
+
+.works__reel-link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+button.works__reel-link {
+  cursor: pointer;
+}
+
+button.works__reel-link .works__reel-media > * {
+  transition: transform 0.8s var(--ease-out);
+}
+
+button.works__reel-link:hover .works__reel-media > * {
+  transform: scale(1.02);
+}
+
+.works__reel-credit {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.works__reel-media {
+  aspect-ratio: 16 / 9;
+  border-radius: 2px;
+}
+
+.works__reel-media .placeholder {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgb(0 0 0 / 0.05) 14px 15px),
+    #d9d9d3;
+}
+
+/* rows of one or two cards (reference: 19px between cards, 40px between rows).
+   Each card's flex share is its width ÷ height (--ratio), so cards in a row of
+   mixed shapes (wide + vertical) come out exactly the same height. */
+.works__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.works__row {
+  display: flex;
+  gap: 19px;
+}
+
+.work-card {
+  flex: var(--ratio, 1) 1 0;
+  min-width: 0;
+}
+
+/* .work-card itself is moved by the scroll entrance (GSAP);
+   the hover scale lives on the inner link so the two never fight. */
+.work-card__link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: transform 0.6s var(--ease-out);
+}
+
+/* reference hover: whole card scales ~4% (683 → 709) from its outer edge */
+@media (hover: hover) and (min-width: 900px) {
+  .work-card:hover .work-card__link {
+    transform: scale(1.038);
+  }
+
+  .work-card:nth-child(odd) .work-card__link {
+    transform-origin: left center;
+  }
+
+  .work-card:nth-child(even) .work-card__link {
+    transform-origin: right center;
+  }
+
+  /* a full-width card grows gently from its centre so it never runs off the page */
+  .work-card:only-child:hover .work-card__link {
+    transform: scale(1.012);
+  }
+
+  .work-card:only-child .work-card__link {
+    transform-origin: center;
+  }
+}
+
+/* reference: 683×520 image, 2px radius */
+.work-card__media {
+  aspect-ratio: 683 / 520;
+  border-radius: 2px;
+}
+
+.work-card__media .placeholder {
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, rgb(0 0 0 / 0.05) 14px 15px),
+    #d9d9d3;
+}
+
+/* cursor-following pill: GSAP moves the zero-size .work-card__cursor anchor
+   (left/top 0 + x/y); the pill keeps its own centring and hover pop in CSS.
+   Without JS the anchor stays centred. */
+.work-card__cursor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.work-card__pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
+  transition: opacity var(--dur-fast), transform var(--dur-fast) var(--ease-out);
+}
+
+.work-card:hover .work-card__pill {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.work-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+/* short brief under each video */
+.work-card__desc {
+  max-width: 62ch;
+  margin-top: 10px;
+  font-size: clamp(14px, 1.05vw, 16px);
+}
+
+.work-card__role {
+  max-width: 62ch;
+  margin-top: 8px;
+  font-size: clamp(14px, 1.05vw, 16px);
+}
+
+.work-card__role-label {
+  margin-right: 8px;
+  font-size: 12px;
+}
+
+.work-card__title {
+  font-size: var(--fs-title);
+  line-height: 1;
+  font-weight: 400;
+}
+
+.work-card__cat {
+  text-align: right;
+  line-height: 1.3;
+}
+
+@media (max-width: 899px) {
+  .works__grid {
+    gap: 32px;
+  }
+
+  /* phones and tablets: one card per line */
+  .works__row {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .work-card {
+    flex: none;
+  }
+
+  /* a vertical video at full width would be taller than the screen */
+  .work-card--vertical {
+    width: min(100%, 420px, calc((100vh - 160px) * 9 / 16));
+    width: min(100%, 420px, calc((100svh - 160px) * 9 / 16));
+  }
+
+  .work-card__meta {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .work-card__cat {
+    text-align: left;
+    font-size: 11px;
+  }
+
+  .work-card__pill {
+    display: none;
+  }
+}

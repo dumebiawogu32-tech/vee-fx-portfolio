@@ -1,0 +1,448 @@
+/* A role's own page (/konga …): same type system and spacing as the home page */
+.case__head {
+  padding-top: calc(var(--nav-h) + clamp(40px, 5.56vw, 100px));
+  padding-bottom: clamp(40px, 4.44vw, 80px);
+}
+
+.case__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(32px, 4.44vw, 80px);
+}
+
+.case__back {
+  padding: 4px 8px;
+  margin: -4px -8px;
+  border-radius: 4px;
+  transition: background-color var(--dur-fast);
+}
+
+.case__back:hover {
+  background: var(--grey-bg);
+}
+
+.case__title .t-italic {
+  letter-spacing: -0.02em;
+}
+
+/* role + intro under the title: role on the left, intro at the reference text column */
+.case__meta {
+  display: grid;
+  grid-template-columns: calc(42.5% - var(--gutter)) 1fr;
+  gap: var(--gutter);
+  align-items: start;
+  margin-top: clamp(24px, 2.78vw, 48px);
+}
+
+.case__role {
+  padding-top: 0.5em;
+}
+
+.case__intro {
+  max-width: 560px;
+}
+
+.case__intro--more {
+  margin-top: 16px;
+}
+
+/* gallery: two columns, "wide" pieces span both */
+.case__gallery {
+  padding-top: 0;
+}
+
+.case__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 19px;
+}
+
+.case__item--wide {
+  grid-column: 1 / -1;
+}
+
+.case__media {
+  border-radius: 2px;
+}
+
+.case__caption {
+  margin-top: 12px;
+  line-height: 1.3;
+}
+
+/* jump links to each vertical, under the intro */
+.case__jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.case__chip {
+  padding: 6px 12px;
+  border: 1px solid rgb(29 29 27 / 0.2);
+  border-radius: 999px;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.case__chip:hover {
+  background: var(--grey-bg);
+}
+
+/* ---------- business verticals (Verticals.jsx) ---------- */
+.vertical {
+  padding-top: 0;
+  scroll-margin-top: var(--nav-h);
+}
+
+/* heading and intro on the left edge */
+.vertical__head {
+  padding-top: 20px;
+  margin-bottom: clamp(32px, 3.33vw, 60px);
+  border-top: 1px solid var(--grey-bg);
+}
+
+.vertical__name {
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--ls-xl);
+  padding-bottom: 0.1em;
+}
+
+.vertical__index {
+  color: var(--muted);
+}
+
+.project--wide {
+  grid-column: 1 / -1;
+}
+
+/* ---------- carousel (layout: 'carousel') ---------- */
+/* slides bleed to the right page edge so the next one peeks in */
+.carousel__track {
+  display: flex;
+  gap: 19px;
+  margin-right: calc(var(--gutter) * -1);
+  padding-right: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 0;
+  scroll-padding-right: var(--gutter); /* matches the right padding, so the end snap is the real end */
+  scrollbar-width: none;
+  touch-action: pan-x pan-y; /* native swipe sideways, page scroll up/down */
+  cursor: grab;
+  outline: none;
+}
+
+.carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__track:focus-visible {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.carousel__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+/* with a mouse, dragging shouldn't select text or images */
+@media (pointer: fine) {
+  .carousel__track {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+.carousel__slide {
+  flex: 0 0 calc((100% - 19px * 2) / 2.6); /* ~2½ slides visible on desktop */
+  scroll-snap-align: start;
+  scroll-snap-stop: always; /* one slide per swipe */
+}
+
+/* the last slide snaps to the end, so the row can always reach its true end */
+.carousel__slide:last-child {
+  scroll-snap-align: end;
+}
+
+/* aspect: 'natural': one shared height, each width follows its design (no cropping) */
+.carousel--natural {
+  --slide-h: clamp(280px, 36vw, 560px);
+  --slide-min: 300px; /* narrow (portrait) designs still get room for their caption */
+  --slide-max: 88%;
+}
+
+.carousel--natural .carousel__slide {
+  flex: 0 0 auto;
+  width: max(min(calc(var(--slide-h) * (var(--ratio))), var(--slide-max)), var(--slide-min));
+}
+
+/* the frame itself keeps the design's exact shape inside the slide */
+.carousel--natural .project__media {
+  width: min(100%, calc(var(--slide-h) * (var(--ratio))));
+}
+
+.carousel__controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: center;
+  margin-top: clamp(32px, 2.78vw, 48px);
+}
+
+.carousel__count {
+  min-width: 64px;
+}
+
+.carousel__progress {
+  height: 1px;
+  background: var(--grey-bg);
+  overflow: hidden;
+}
+
+.carousel__progress span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.carousel__buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast), opacity var(--dur-fast);
+}
+
+.carousel__btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.carousel__btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* the vertical's own social links, after its work */
+.vertical__social {
+  display: grid;
+  grid-template-columns: calc(42.5% - var(--gutter)) 1fr;
+  gap: var(--gutter);
+  align-items: baseline;
+  margin-top: clamp(48px, 4.44vw, 80px);
+  padding: 20px 0;
+  border-top: 1px solid var(--grey-bg);
+  border-bottom: 1px solid var(--grey-bg);
+}
+
+.vertical__intro {
+  margin-top: 12px;
+  max-width: 560px;
+}
+
+.vertical__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 4.44vw, 80px) 19px;
+}
+
+/* project card: the work first, details underneath */
+.project__media {
+  border-radius: 2px;
+}
+
+.project__media > img,
+.project__media > video {
+  transition: transform 1s var(--ease-out);
+}
+
+.project__media.is-contain > img,
+.project__media.is-contain > video {
+  object-fit: contain;
+}
+
+.project:hover .project__media > img,
+.project:hover .project__media > video {
+  transform: scale(1.03);
+}
+
+.project__body {
+  padding-top: 16px;
+}
+
+.project__tag {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--grey-bg);
+  transition: border-color var(--dur-fast);
+}
+
+.project:hover .project__tag {
+  border-color: var(--ink);
+}
+
+.project__title {
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.project__desc {
+  margin-top: 8px;
+  max-width: 560px;
+}
+
+/* ---------- Explore the Brands ---------- */
+.brands {
+  border-top: 1px solid var(--grey-bg);
+}
+
+.brands__title {
+  margin-bottom: clamp(32px, 4.44vw, 80px);
+}
+
+.brands__row {
+  display: grid;
+  grid-template-columns: calc(42.5% - var(--gutter)) 1fr;
+  gap: var(--gutter);
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--grey-bg);
+}
+
+.brands__name {
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.brands__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.brands__link {
+  font-size: var(--fs-social);
+  transition: color var(--dur-fast);
+}
+
+a.brands__link:hover {
+  color: var(--muted);
+}
+
+.brands__link.is-pending {
+  color: var(--muted);
+  cursor: default;
+}
+
+.brands__link.is-pending .t-mono {
+  font-size: 11px;
+}
+
+/* next role link */
+.case__next {
+  border-top: 1px solid var(--grey-bg);
+}
+
+.case__next-link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case__next-name {
+  transition: color var(--dur-fast);
+}
+
+.case__next-link:hover .case__next-name {
+  color: var(--muted);
+}
+
+@media (max-width: 899px) {
+  .case__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .case__meta {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .case__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .vertical__social {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+
+  .vertical__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  /* one slide plus a peek of the next */
+  .carousel__slide {
+    flex-basis: 82%;
+  }
+
+  /* natural shapes on phones: a shorter shared height so wide banners fit,
+     portrait designs keep a readable caption width */
+  .carousel--natural {
+    --slide-h: 52vw;
+    --slide-min: 62%;
+    --slide-max: 86%;
+  }
+
+  .carousel__track {
+    gap: 12px;
+    cursor: auto;
+  }
+
+  .carousel__controls {
+    gap: 16px;
+  }
+
+  .brands__row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* tablets (600–899px): 82% slides would make 4:5 designs nearly a full
+   screen tall, so show about one and a half slides instead */
+@media (min-width: 600px) and (max-width: 899px) {
+  .carousel__slide {
+    flex-basis: calc((100% - 12px) / 1.6);
+  }
+
+  .carousel--natural {
+    --slide-h: 40vw;
+    --slide-min: 46%;
+  }
+}

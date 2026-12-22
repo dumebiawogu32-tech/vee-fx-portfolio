@@ -1,0 +1,75 @@
+/* Modelled on reference /about @1440:
+   portrait top-left (~120px), statement column from x≈42.5% (first-line indent removed),
+   body paragraphs 18px muted, ~440px wide, under the statement. */
+.about {
+  display: grid;
+  grid-template-columns: calc(42.5% - var(--gutter)) minmax(0, 1fr);
+  gap: var(--gutter);
+  padding-top: clamp(96px, 11vw, 180px);
+  padding-bottom: clamp(96px, 11vw, 180px);
+}
+
+.about__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* a real photo needs room to be seen: about 270px wide at 1440 */
+.about__portrait {
+  width: clamp(160px, 19vw, 300px);
+  aspect-ratio: 3 / 4; /* the headshot's own shape, so nothing is cropped */
+  border-radius: 4px;
+}
+
+.about__portrait .placeholder {
+  font-size: 10px;
+  padding: 8px;
+}
+
+.about__statement {
+  font-weight: 500;
+  font-size: clamp(30px, 3.33vw, 60px); /* 48 @1440 */
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  /* no first-line indent: every line starts on the same left edge (user, 2026-12-21) */
+}
+
+/* the two paragraphs sit side by side, so the text block spans the same
+   width as the statement above it and both edges line up (user, 2026-12-21).
+   Phones stack them (below). */
+.about__body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px clamp(24px, 3vw, 48px);
+  margin-top: clamp(32px, 3.3vw, 56px);
+}
+
+/* a single paragraph runs as one block, the full width of the statement (user, 2026-12-21) */
+.about__para:only-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 599px) {
+  .about__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 899px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about__aside {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .about__portrait {
+    width: min(140px, 38vw);
+  }
+}

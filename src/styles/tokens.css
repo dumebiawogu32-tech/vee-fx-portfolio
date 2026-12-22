@@ -1,0 +1,81 @@
+/* ==========================================================
+   VEE_FX — design tokens
+   Values measured from the reference at 1440px (see docs/REFERENCE_ANALYSIS.md §3)
+   Fluid sizes use clamp(min, vw, max) so 1440px hits the measured value.
+   ========================================================== */
+:root {
+  /* colour */
+  --cream: #fffff7;
+  /* page background: the paper of the "Portfolio 2026" cover. The tile is cut from
+     the cover's plain paper border and mirrored so it repeats without seams. */
+  --paper: #f4f0ee;
+  --page-bg: var(--paper) url('/cover/paper-tile.jpg') repeat 0 0 / 1440px auto;
+  --ink: #1d1d1b;
+  --grey-bg: #e8e8e3;
+  --muted: #6b6b6b; /* 4.7:1 on the paper background (readability guideline 4.5:1) */
+  --footer-ink: #2a2a2a;
+  --sky: #b3d6de;
+  --white: #ffffff;
+
+  /* pixel accents */
+  --px-blue: #328de0;
+  --px-pink: #fea0cb;
+  --px-butter: #fff0b5;
+  --px-orange: #f0873b;
+  --px-lilac: #c69bee;
+  --px-lime: #93ce4e;
+  --px-red: #f25545;
+  --px-ice: #b3d6de;
+
+  /* font families */
+  --font-sans: "General Sans", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* hero headline lockup only (user's design) */
+  --font-script: "Great Vibes", "Snell Roundhand", cursive;
+  --font-headline-bold: "Inter", "Helvetica Neue", Arial, sans-serif; /* "Portfolio" */
+  --hl-script: #4f79ac; /* "Creative designer" blue */
+  --hl-bold: #3a1a19; /* "Portfolio" dark brown */
+  --hl-shadow: #cfc8bb; /* "Portfolio" soft offset shadow */
+
+  /* type scale (desktop 1440 → measured px) */
+  --fs-h1: clamp(64px, 11.11vw, 200px);        /* 160 @1440 · 64 @375 */
+  --fs-h2: clamp(56px, 10vw, 180px);           /* 144 @1440 · 56 @375 */
+  --fs-h2-sm: clamp(44px, 6.11vw, 110px);      /* 88  @1440 */
+  --fs-xl: clamp(32px, 3.89vw, 70px);          /* 56  @1440 · 32 @375 */
+  --fs-intro: clamp(20px, 1.67vw, 30px);       /* 24  @1440 · 20 @375 */
+  --fs-title: clamp(20px, 1.67vw, 30px);       /* 24  @1440 */
+  --fs-social: clamp(18px, 1.39vw, 24px);      /* 20  @1440 */
+  --fs-body: clamp(16px, 1.25vw, 20px);        /* 18  @1440 */
+  --fs-mono: 14px;
+
+  --ls-h1: -0.04em;
+  --ls-xl: -0.02em;
+  --ls-h2-sm: -0.03em;
+
+  /* layout */
+  --gutter: 20px;
+  --section-pad: clamp(56px, 5.56vw, 100px);   /* 80 @1440 */
+  --nav-h: 42px;
+  --radius-card: 16px;
+  --radius-btn: 4px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.25s;
+  --dur: 0.6s;
+
+  /* z-index scale */
+  --z-nav: 50;
+  --z-menu: 60;
+  --z-cursor: 70;
+  --z-grain: 90;
+}
+
+/* reference mobile: 16px gutter */
+@media (max-width: 899px) {
+  :root {
+    --gutter: 16px;
+  }
+}

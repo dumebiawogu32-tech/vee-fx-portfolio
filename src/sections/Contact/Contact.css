@@ -1,0 +1,164 @@
+/* reference footer @1440×900 = one viewport:
+   "work together" block (H2 80px in, pills 40px under H2) + footer bar 20px from bottom.
+   Footer bar columns: left x=20, middle x≈39.6% (left-aligned), right edge. */
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: max(100vh, 640px);
+  min-height: max(100svh, 640px);
+  padding: var(--section-pad) var(--gutter) 20px;
+  color: #000;
+}
+
+.contact__title {
+  white-space: nowrap;
+}
+
+.contact__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.contact__pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* reference: serif 56px, 1px border, 40px radius, padding 12 20 6; fill inverts on hover */
+.contact__pill {
+  position: relative;
+  display: inline-block;
+  padding: 12px 20px 6px;
+  border: 1px solid currentColor;
+  border-radius: 40px;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  letter-spacing: var(--ls-xl);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.45s var(--ease-out);
+}
+
+.contact__pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.contact__pill:hover {
+  color: var(--cream);
+}
+
+.contact__pill:hover::before {
+  transform: none;
+}
+
+/* reference: socials column at x≈84%, 16px apart, grey pill on hover (like nav) */
+.contact__socials {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  width: calc(16% - var(--gutter));
+  min-width: 180px;
+  padding-top: 12px;
+}
+
+.contact__social {
+  margin: -5px -6px;
+  padding: 9px 6px; /* 40px tap area, same spacing as before */
+  border-radius: var(--radius-btn);
+  font-size: var(--fs-social);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--muted);
+  transition: color var(--dur-fast), background-color var(--dur-fast);
+}
+
+.contact__social:hover {
+  color: var(--ink);
+  background: var(--grey-bg);
+}
+
+/* ---------- footer bar ---------- */
+.footer {
+  display: grid;
+  grid-template-columns: calc(39.6% - var(--gutter)) 1fr auto;
+  align-items: end;
+  gap: var(--gutter);
+  margin-top: 80px;
+}
+
+.footer__col {
+  display: grid;
+  gap: 8px;
+}
+
+.footer__col--right {
+  justify-items: end;
+}
+
+.footer__top {
+  display: inline-block;
+  width: max-content;
+  padding: 14px 0;
+  margin: -14px 0;
+  transition: color var(--dur-fast);
+}
+
+.footer__top:hover {
+  color: var(--ink);
+}
+
+.footer__clock {
+  display: flex;
+  gap: 8px;
+  color: var(--footer-ink);
+}
+
+.footer__clock time {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 899px) {
+  .contact__title {
+    white-space: normal;
+  }
+
+  .contact__row {
+    flex-direction: column;
+    margin-top: 24px;
+  }
+
+  .contact__pill {
+    font-size: 24px;
+    padding: 8px 14px 4px;
+  }
+
+  .contact__socials {
+    width: auto;
+    padding-top: 0;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer__col--right {
+    justify-items: start;
+  }
+
+  .footer .t-mono {
+    font-size: 12px;
+  }
+}
